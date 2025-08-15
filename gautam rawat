@@ -1,0 +1,74 @@
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gautam Rawat</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: Arial, sans-serif; background: white; color: black; overflow-x: hidden; }
+    header { position: fixed; top: 0; left: 0; width: 100%; padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; z-index: 100; background: rgba(255,255,255,0.8); backdrop-filter: blur(8px); }
+    header h1 { font-weight: bold; color: black; }
+    .burger { width: 24px; height: 18px; display: flex; flex-direction: column; justify-content: space-between; cursor: pointer; }
+    .burger span { display: block; height: 3px; background: black; border-radius: 2px; }
+    
+    section.hero { height: 100vh; width: 100%; overflow: hidden; }
+    section.hero video { width: 100%; height: 100%; object-fit: cover; }
+
+    section.categories { display: flex; overflow-x: auto; scroll-behavior: smooth; padding: 3rem 0; gap: 2rem; background: black; color: white; }
+    .category-tile { flex: 0 0 300px; height: 400px; background: electricblue; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; font-weight: bold; position: relative; }
+    .category-tile:nth-child(even) { background: #0ff; color: black; }
+
+    section.contact { padding: 4rem 2rem; background: white; text-align: center; }
+    section.contact h2 { margin-bottom: 1rem; font-size: 2rem; color: black; }
+    section.contact a { display: inline-block; margin: 0.5rem; text-decoration: none; color: electricblue; font-weight: bold; }
+
+    /* Animation */
+    .fade-in { opacity: 0; transform: translateY(20px); transition: all 0.8s ease-out; }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Gautam Rawat</h1>
+    <div class="burger">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  </header>
+
+  <section class="hero">
+    <video autoplay muted loop playsinline>
+      <source src="your-video.mp4" type="video/mp4" />
+      Your browser does not support the video tag.
+    </video>
+  </section>
+
+  <section class="categories fade-in">
+    <div class="category-tile">Photography</div>
+    <div class="category-tile">Videography</div>
+    <div class="category-tile">Creative Direction</div>
+    <div class="category-tile">End-to-End Production</div>
+  </section>
+
+  <section class="contact fade-in">
+    <h2>Get in Touch</h2>
+    <a href="tel:+91XXXXXXXXXX">Call</a>
+    <a href="https://instagram.com/yourhandle" target="_blank">Instagram</a>
+    <a href="mailto:youremail@example.com">Email</a>
+  </section>
+
+  <script>
+    // Scroll animation
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
